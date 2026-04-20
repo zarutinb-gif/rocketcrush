@@ -7,10 +7,19 @@
       <title>Untitled</title>
       <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
     </head>
-
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="/telegram.js"></script>
     <body>
       <div id="root"></div>
       <script type="module" src="/src/main.tsx"></script>
     </body>
   </html>
-  
+  <button onclick="buyCoins()">💸 Купить 100 монет</button>
+<div id="balance">Баланс: ...</div>
+
+<script>
+  getBalance().then(data => {
+    document.getElementById("balance").innerText =
+      "Баланс: " + data.balance;
+  });
+</script>
